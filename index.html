@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpendWise - Expense and Budget Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <h1>SpendWise</h1>
+    <div id="user-area" class="user-area" hidden>
+      <span>Hi, <strong id="user-name"></strong></span>
+      <button type="button" id="logout-btn" class="btn btn-light">Log out</button>
+    </div>
+  </header>
+
+  <main id="content">
+    <!-- LOGIN / REGISTER -->
+    <section id="auth-view" class="panel auth" aria-labelledby="auth-title">
+      <h2 id="auth-title">Welcome</h2>
+      <div class="tabs" role="group" aria-label="Account action">
+        <button type="button" id="tab-login" class="tab" aria-pressed="true">Log in</button>
+        <button type="button" id="tab-register" class="tab" aria-pressed="false">Create account</button>
+      </div>
+      <form id="auth-form" novalidate>
+        <p>
+          <label for="auth-username">Username</label>
+          <input type="text" id="auth-username" autocomplete="username" required aria-describedby="auth-hint">
+        </p>
+        <p>
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" autocomplete="current-password" required>
+        </p>
+        <p id="auth-hint" class="hint">3 to 20 letters, numbers or underscores. Password: at least 6 characters.</p>
+        <p id="auth-error" class="error" role="alert"></p>
+        <button type="submit" id="auth-submit" class="btn">Log in</button>
+      </form>
+      <p class="hint">Demo app: accounts and data are stored only in this browser.</p>
+    </section>
+
+    <!-- APP -->
+    <div id="app-view" hidden>
+      <section class="panel toolbar" aria-label="Month and budget">
+        <div class="field">
+          <label for="month">Month</label>
+          <input type="month" id="month" required>
+        </div>
+        <form id="budget-form" class="field">
+          <label for="budget">Monthly budget (INR)</label>
+          <div class="inline">
+            <input type="number" id="budget" min="0" step="1" inputmode="numeric" required>
+            <button type="submit" class="btn">Set</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="summary-title">
+        <h2 id="summary-title">Summary</h2>
+        <div class="cards">
+          <div class="stat"><h3>Spent</h3><p id="sum-spent" class="metric">0</p></div>
+          <div class="stat"><h3>Budget</h3><p id="sum-budget" class="metric">0</p></div>
+          <div class="stat"><h3>Left</h3><p id="sum-left" class="metric">0</p></div>
+        </div>
+        <progress id="budget-progress" max="100" value="0" aria-label="Budget used"></progress>
+        <p id="progress-text" class="hint" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="breakdown-title">
+        <h2 id="breakdown-title">Spending by category</h2>
+        <ul id="breakdown" class="breakdown"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title">Add expense</h2>
+        <form id="expense-form" novalidate>
+          <input type="hidden" id="expense-id">
+          <p>
+            <label for="title">Title</label>
+            <input type="text" id="title" maxlength="60" required>
+          </p>
+          <p>
+            <label for="amount">Amount (INR)</label>
+            <input type="number" id="amount" min="0.01" step="0.01" inputmode="decimal" required>
+          </p>
+          <p>
+            <label for="category">Category</label>
+            <select id="category"></select>
+          </p>
+          <p>
+            <label for="date">Date</label>
+            <input type="date" id="date" required>
+          </p>
+          <p id="form-error" class="error" role="alert"></p>
+          <div class="inline">
+            <button type="submit" id="save-btn" class="btn">Add expense</button>
+            <button type="button" id="cancel-edit" class="btn btn-light" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="list-title">
+        <h2 id="list-title">Expenses</h2>
+        <div class="filters">
+          <div class="field">
+            <label for="search">Search</label>
+            <input type="search" id="search" placeholder="Search by title" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sort">Sort by</label>
+            <select id="sort">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="highest">Highest amount</option>
+              <option value="lowest">Lowest amount</option>
+            </select>
+          </div>
+        </div>
+        <div id="cat-tabs" class="tabs" role="group" aria-label="Filter by category"></div>
+        <p id="list-status" class="hint" aria-live="polite"></p>
+        <ul id="expense-list" class="expense-list"></ul>
+        <button type="button" id="export-btn" class="btn btn-light">Export CSV</button>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Delete expense?</h2>
+      <p id="confirm-text"></p>
+      <div class="inline">
+        <button type="submit" value="delete" class="btn btn-danger">Delete</button>
+        <button type="submit" value="cancel" class="btn btn-light">Keep it</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
