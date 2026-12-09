@@ -5,7 +5,8 @@ with simulated authentication, an interactive expense catalog, full CRUD and
 persistent state. Plain HTML, CSS and ES6 modules. No frameworks, no build step.
 
 **Live demo:** https://github-netlify-deployment-a16e96.netlify.app
-**Source:** this repository
+
+**Source:** https://github.com/Kameshwaran-Vi-Britannia/Spendwise
 
 > Note: this is a front-end capstone. Authentication is simulated and data is
 > stored in the browser (`localStorage`) instead of a backend, so each person
