@@ -4,7 +4,7 @@ A production-style front-end capstone: a personal expense and budget tracker
 with simulated authentication, an interactive expense catalog, full CRUD and
 persistent state. Plain HTML, CSS and ES6 modules. No frameworks, no build step.
 
-**Live demo:** TODO add your Netlify link here
+**Live demo:** https://github-netlify-deployment-a16e96.netlify.app
 **Source:** this repository
 
 > Note: this is a front-end capstone. Authentication is simulated and data is
