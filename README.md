@@ -15,11 +15,11 @@ persistent state. Plain HTML, CSS and ES6 modules. No frameworks, no build step.
 
 | Login | Dashboard (desktop) |
 |---|---|
-| ![Login](docs/screenshots/login.png) | ![Dashboard](docs/screenshots/dashboard-desktop.png) |
+| ![Login](docs/login.png) | ![Dashboard](docs/dashboard-desktop.png) |
 
 | Dashboard (mobile) | Editing an expense |
 |---|---|
-| ![Mobile dashboard](docs/screenshots/dashboard-mobile.png) | ![Edit expense](docs/screenshots/edit-mobile.png) |
+| ![Mobile dashboard](docs/dashboard-mobile.png) | ![Edit expense](docs/edit-mobile.png) |
 
 ## Feature highlights
 
